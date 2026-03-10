@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-white pb-20">
+    <div class="w-full h-[100px] bg-[#F1ECE6] flex items-center justify-center">
+      <img class="w-44" src="./To-Do-Logo 1.png" alt="Todo Logo" />
+    </div>
+
+    <div class="max-w-4xl mx-auto mt-10 px-4">
+      <div  class="bg-[#F1ECE6] flex items-center justify-between rounded-[90px] h-[80px] mb-10">
+        <input
+          class="placeholder:text-xl ml-9 w-full focus:outline-none bg-transparent text-xl"
+          type="text"
+          placeholder="What do you needx to do?"
+          id="taskInput"
+        />
+        <button class="w-[190px] h-[80px] bg-blue-500 rounded-[90px] hover:bg-blue-600 transition flex items-center justify-center"   id="addTaskBtn">
+          <img class="w-22" src="./ADD.png" alt="Add" />
+        </button>
+      </div>
+
+      <div class="bg-[#F1ECE6] rounded-[40px] p-8 md:p-12">
+        <div class="space-y-0" id="tasksContainer"></div>
+        <div class="flex justify-end mt-12 pt-4">
+          <button
+            class="flex items-center gap-2 text-[#DF8733] hover:text-orange-600 text-xl font-medium"
+            id="clearCompletedBtn"
+          >
+            <img src="./Vector (1).png" alt="">
+            Clear Completed
+          </button>
+        </div>
+      </div>
+      
+    </div>
+
+    <template id="taskTemplate">
+      <div
+        class="task-item flex items-center justify-between py-5 border-b border-[#D6DBDA]"
+      >
+        <div class="flex items-center gap-5 cursor-pointer task-toggle">
+          <div
+            class="task-checkbox w-8 h-8 rounded-full border-[3px] border-gray-400 flex items-center justify-center transition-all"
+          >
+            <svg
+              class="check-icon hidden w-5 h-5 text-[#DF8733]"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              ></path>
+            </svg>
+          </div>
+          <span class="task-text text-2xl text-[#3A3A3A] transition-all"></span>
+        </div>
+        <button class="text-[#E0A7A7] hover:text-red-500 transition delete-btn">
+          <img src="./Vector.png" alt="">
+        </button>
+      </div>
+    </template>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
